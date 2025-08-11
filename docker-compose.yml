@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mini-autorizador-postgres
+    environment:
+      POSTGRES_DB: mini_autorizador
+      POSTGRES_USER: mini
+      POSTGRES_PASSWORD: autorizador
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    container_name: mini-autorizador-mongo
+    ports:
+      - "27017:27017"
+    # Uncomment volumes below if you want to persist MongoDB data locally
+    # volumes:
+    #   - mongodata:/data/db
+
+volumes:
+  pgdata: {}
+  # mongodata: {}
+
+
+
+
+

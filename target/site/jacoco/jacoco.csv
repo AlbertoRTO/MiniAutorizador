@@ -1,0 +1,6 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+mini-autorizador,com.vr.miniautorizador.card.service,CardService,7,51,1,1,1,12,1,5,0,5
+mini-autorizador,com.vr.miniautorizador.card.domain,Card,4,45,0,2,2,13,1,9,1,8
+mini-autorizador,com.vr.miniautorizador,HomeController,4,3,0,0,2,1,2,1,2,1
+mini-autorizador,com.vr.miniautorizador.transaction.api,TransactionController,0,56,0,6,0,13,0,5,0,2
+mini-autorizador,com.vr.miniautorizador.card.api,CardController,6,57,1,1,0,11,2,4,1,4

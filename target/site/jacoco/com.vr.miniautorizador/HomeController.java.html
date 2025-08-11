@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HomeController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mini-autorizador</a> &gt; <a href="index.source.html" class="el_package">com.vr.miniautorizador</a> &gt; <span class="el_source">HomeController.java</span></div><h1>HomeController.java</h1><pre class="source lang-java linenums">package com.vr.miniautorizador;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * Controlador para a página inicial da aplicação
+ * Fornece informações básicas sobre a API
+ */
+@RestController
+<span class="fc" id="L11">public class HomeController {</span>
+
+    /**
+     * Endpoint raiz da aplicação
+     * Retorna informações sobre como usar a API
+     */
+    @GetMapping(&quot;/&quot;)
+    public String home() {
+<span class="nc" id="L19">        return &quot;&quot;&quot;</span>
+            🏦 Mini Autorizador - VR Benefícios
+            
+            Esta é uma API REST para autorização de transações de cartões.
+            
+            📡 Endpoints disponíveis:
+            
+            🔐 Autenticação: Basic Auth
+            Usuário: autorizador
+            Senha: autorizador
+            
+            📋 Operações:
+            
+            1️⃣ Criar Cartão:
+               POST /cartoes
+               Body: {&quot;numeroCartao&quot;: &quot;1234567890123456&quot;, &quot;senha&quot;: &quot;1234&quot;}
+            
+            2️⃣ Consultar Saldo:
+               GET /cartoes/{numeroCartao}
+            
+            3️⃣ Realizar Transação:
+               POST /transacoes
+               Body: {&quot;numeroCartao&quot;: &quot;1234567890123456&quot;, &quot;senhaCartao&quot;: &quot;1234&quot;, &quot;valor&quot;: 10.00}
+            
+            💡 Exemplo com curl:
+            curl -X POST http://localhost:8084/cartoes \\
+              -u autorizador:autorizador \\
+              -H &quot;Content-Type: application/json&quot; \\
+              -d '{&quot;numeroCartao&quot;: &quot;1234567890123456&quot;, &quot;senha&quot;: &quot;1234&quot;}'
+            
+            📊 Documentação interativa: /swagger-ui.html
+            📚 Documentação completa no README.md
+            &quot;&quot;&quot;;
+    }
+
+    /**
+     * Endpoint de status da aplicação
+     * Retorna informações sobre o estado da aplicação
+     */
+    @GetMapping(&quot;/status&quot;)
+    public String status() {
+<span class="nc" id="L60">        return &quot;&quot;&quot;</span>
+            ✅ Mini Autorizador está funcionando!
+            
+            🔧 Configurações:
+            - Porta: 8084
+            - Banco de dados: H2 em memória
+            - Autenticação: HTTP Basic
+            - Usuário: autorizador / Senha: autorizador
+            - Swagger UI: /swagger-ui.html
+            
+            🧪 Para testar, use os endpoints:
+            - POST /cartoes (criar cartão)
+            - GET /cartoes/{numero} (consultar saldo)
+            - POST /transacoes (fazer transação)
+            &quot;&quot;&quot;;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

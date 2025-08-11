@@ -1,0 +1,43 @@
+# Configuração da aplicação Mini Autorizador
+# Este arquivo define as configurações básicas da aplicação
+
+
+server:
+  port: 8084
+  
+spring:
+  # Configuração do banco de dados (H2 em memória para simplicidade)
+  datasource:
+    url: jdbc:h2:mem:mini_autorizador;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # Configuração do JPA/Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update  # Cria/atualiza tabelas automaticamente
+    show-sql: false     # Não mostra SQL no console (para produção)
+    properties:
+      hibernate:
+        format_sql: true  # Formata SQL quando mostrado
+
+# Configuração do Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs  # Caminho para a especificação OpenAPI JSON
+  swagger-ui:
+    path: /swagger-ui.html  # Caminho para a interface do Swagger
+    operationsSorter: method  # Ordena operações por método HTTP
+    tagsSorter: alpha  # Ordena tags alfabeticamente
+    try-it-out-enabled: true  # Habilita o botão "Try it out"
+  show-actuator: false  # Não mostra endpoints do Actuator no Swagger
+
+# Configuração do Spring Actuator (monitoramento)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info  # Expõe apenas endpoints de saúde e informações
+
+
